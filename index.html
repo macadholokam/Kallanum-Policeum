@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>MAC Adholokam - കള്ളനും പോലീസും</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Noto+Sans+Malayalam:wght@500;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-obsidian: #060608;
+    --panel-dark: #111116;
+    --gold-bright: #ffe27a;
+    --gold-mid: #d4af37;
+    --gold-deep: #8a5a10;
+    --text-main: #f5f5f7;
+    --text-muted: #a1a1aa;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100dvh;
+    background-color: var(--bg-obsidian);
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.16), transparent 45%),
+      radial-gradient(circle at 85% 90%, rgba(138, 90, 16, 0.12), transparent 45%),
+      var(--bg-obsidian);
+    color: var(--text-main);
+    font-family: 'Poppins', 'Noto Sans Malayalam', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    transition: padding 0.25s ease;
+  }
+
+  .app-container {
+    width: 100%;
+    max-width: 860px;
+    min-height: calc(100dvh - 30px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0 auto;
+    transition: max-width 0.25s ease;
+  }
+
+  /* Full-Screen & Cinema Mode Alignment */
+  body.cinema-mode {
+    padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  }
+
+  body.cinema-mode .app-container {
+    max-width: 980px;
+    min-height: calc(100dvh - 24px);
+  }
+
+  /* Header */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .brand-main {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1rem, 3.2vw, 1.55rem);
+    font-weight: 900;
+    background: linear-gradient(180deg, #fff6c2 0%, #e5b83b 45%, #996515 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.45));
+    letter-spacing: 1px;
+    line-height: 1.2;
+  }
+
+  .brand-sub {
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    font-size: 0.75rem;
+    color: var(--gold-bright);
+    letter-spacing: 0.4px;
+    opacity: 0.9;
+  }
+
+  .top-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .btn-ghost {
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    color: var(--gold-bright);
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn-ghost:hover {
+    background: rgba(212, 175, 55, 0.25);
+  }
+
+  /* Setup Panel */
+  .panel {
+    background: linear-gradient(160deg, #15151b, #0c0c10);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 18px;
+    padding: 24px 20px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 680px;
+    width: 100%;
+    margin: auto;
+  }
+
+  .section-title {
+    text-align: center;
+    color: var(--gold-bright);
+    font-size: 0.86rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Pills */
+  .pill-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .pill-btn {
+    padding: 9px 16px;
+    border-radius: 20px;
+    background: #1b1b22;
+    border: 1px solid #3f3f46;
+    color: #ccc;
+    font-weight: 600;
+    font-size: 0.84rem;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .pill-btn.active {
+    background: linear-gradient(135deg, var(--gold-deep), var(--gold-mid));
+    color: #000;
+    border-color: var(--gold-bright);
+  }
+
+  /* Player Name Inputs */
+  .players-grid-input {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .input-wrap {
+    position: relative;
+  }
+
+  .input-wrap span {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--gold-mid);
+  }
+
+  .input-wrap input {
+    width: 100%;
+    padding: 11px 12px 11px 36px;
+    background: #1b1b22;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 10px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .input-wrap input:focus {
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.25);
+  }
+
+  .btn-gold {
+    width: 100%;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #b8860b, #f3d06b, #c9931c);
+    color: #08080a;
+    font-size: 0.98rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+    transition: transform 0.15s, opacity 0.2s;
+  }
+
+  .btn-gold:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .btn-gold:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .role-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .legend-chip {
+    font-size: 0.74rem;
+    padding: 5px 10px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #ddd;
+  }
+
+  /* Game Stage */
+  #game-screen {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    flex: 1;
+  }
+
+  .status-banner {
+    background: linear-gradient(90deg, rgba(212, 175, 55, 0.15), rgba(212, 175, 55, 0.05));
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 14px;
+    padding: 12px 16px;
+    text-align: center;
+  }
+
+  .status-round {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--gold-mid);
+    font-weight: 700;
+  }
+
+  .status-headline {
+    font-size: clamp(1rem, 2.8vw, 1.2rem);
+    font-weight: 700;
+    color: #fff;
+    margin-top: 3px;
+  }
+
+  .status-sub {
+    font-size: 0.82rem;
+    color: var(--gold-bright);
+    margin-top: 2px;
+  }
+
+  /* Dynamic Lots Grid — Balanced on Desktop & Mobile */
+  .lots-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 210px));
+    justify-content: center;
+    gap: 14px;
+    flex: 1;
+    align-content: center;
+    width: 100%;
+    padding: 4px 0;
+  }
+
+  .lots-grid.cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 220px));
+  }
+
+  /* Closed Lot Card */
+  .lot-card {
+    position: relative;
+    aspect-ratio: 3 / 3.8;
+    width: 100%;
+    border-radius: 16px;
+    background:
+      radial-gradient(circle at 12% 10%, rgba(255, 200, 80, 0.28), transparent 52%),
+      linear-gradient(160deg, #0b0b0e 0%, #030304 100%);
+    border: 1.5px solid rgba(212, 175, 55, 0.65);
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.85),
+      inset 0 0 18px rgba(212, 175, 55, 0.12);
+    cursor: pointer;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    user-select: none;
+  }
+
+  .lot-card::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(212, 175, 55, 0.26);
+    border-radius: 11px;
+    pointer-events: none;
+  }
+
+  .lot-card::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -120%;
+    width: 60%;
+    height: 200%;
+    background: linear-gradient(120deg, transparent, rgba(255, 226, 122, 0.22), transparent);
+    transform: rotate(22deg);
+    transition: left 0.65s ease;
+    pointer-events: none;
+  }
+
+  .lot-card:hover:not(.claimed):not(.revealed) {
+    transform: translateY(-4px) scale(1.02);
+    border-color: var(--gold-bright);
+    box-shadow: 0 12px 28px rgba(212, 175, 55, 0.28);
+  }
+
+  .lot-card:hover:not(.claimed):not(.revealed)::after {
+    left: 140%;
+  }
+
+  .emblem-mac {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.2rem, 3.2vw, 1.85rem);
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(180deg, #fff8cc 0%, #f5c242 42%, #b86b11 80%, #ffdf73 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 8px rgba(255, 165, 0, 0.55));
+    letter-spacing: 1px;
+  }
+
+  .emblem-filigree {
+    width: 72%;
+    height: 10px;
+    margin: 5px 0;
+  }
+
+  .emblem-adholokam {
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    font-size: clamp(0.75rem, 2vw, 1rem);
+    font-weight: 800;
+    background: linear-gradient(180deg, #fff6c2 0%, #f0b932 50%, #9c5508 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 6px rgba(255, 145, 0, 0.55));
+    text-align: center;
+  }
+
+  .lot-tap-hint {
+    margin-top: 10px;
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: rgba(255, 226, 122, 0.72);
+  }
+
+  .lot-card.claimed {
+    cursor: default;
+    border-color: rgba(255, 255, 255, 0.2);
+    opacity: 0.86;
+  }
+
+  .lot-card.suspect-clickable {
+    cursor: pointer;
+    border-color: #38bdf8;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.32);
+    animation: pulseSuspect 1.8s infinite;
+  }
+
+  @keyframes pulseSuspect {
+    0%, 100% { box-shadow: 0 0 12px rgba(56, 189, 248, 0.25); }
+    50% { box-shadow: 0 0 24px rgba(56, 189, 248, 0.6); }
+  }
+
+  .owner-tag {
+    margin-top: 8px;
+    background: rgba(212, 175, 55, 0.18);
+    border: 1px solid rgba(212, 175, 55, 0.6);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    max-width: 94%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lot-card.revealed {
+    cursor: default;
+    background: linear-gradient(160deg, #16161f, #0b0b10);
+    text-align: center;
+    animation: popReveal 0.45s ease;
+  }
+
+  @keyframes popReveal {
+    0% { transform: scale(0.88) rotateY(70deg); opacity: 0.5; }
+    100% { transform: scale(1) rotateY(0deg); opacity: 1; }
+  }
+
+  .rev-emoji {
+    font-size: clamp(1.6rem, 3.8vw, 2.2rem);
+    margin-bottom: 4px;
+  }
+
+  .rev-role-title {
+    font-size: clamp(0.86rem, 2.2vw, 1.08rem);
+    font-weight: 800;
+    line-height: 1.25;
+    padding: 0 4px;
+  }
+
+  .rev-role-sub {
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    opacity: 0.75;
+    margin: 2px 0 6px;
+  }
+
+  .rev-pts {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  /* --- MINIMAL AESTHETIC SCRATCH MODAL --- */
+  #secret-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(4, 4, 8, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 380px;
+    background: linear-gradient(165deg, #14141c, #0a0a0f);
+    border: 1.5px solid rgba(212, 175, 55, 0.55);
+    border-radius: 24px;
+    padding: 22px 20px 20px;
+    text-align: center;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.92);
+    animation: modalPop 0.32s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  }
+
+  @keyframes modalPop {
+    0% { transform: scale(0.84); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .modal-header-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    color: var(--gold-bright);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .modal-sub-hint {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  /* Scratch Surface Wrapper */
+  .scratch-stage {
+    position: relative;
+    width: 100%;
+    height: 270px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 25%, #1d1e2b 0%, #101119 100%);
+    border: 1.5px solid rgba(255, 226, 122, 0.35);
+    box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.65);
+    margin-bottom: 16px;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Clean High-Contrast Revealed Card Content */
+  .scratch-underlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 18px;
+    text-align: center;
+    pointer-events: none;
+    opacity: 1;
+  }
+
+  .modal-icon {
+    font-size: 3.1rem;
+    line-height: 1;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+  }
+
+  .modal-role-main {
+    font-family: 'Noto Sans Malayalam', 'Poppins', sans-serif;
+    font-size: 1.85rem;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: 0.3px;
+    margin-bottom: 2px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+  }
+
+  .modal-role-en {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2.6px;
+    color: #cbd5e1;
+    margin-bottom: 12px;
+  }
+
+  .modal-pts-pill {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 226, 122, 0.4);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    margin-bottom: 12px;
+  }
+
+  .modal-dialogue {
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    color: #e2e8f0;
+    font-size: 0.84rem;
+    font-weight: 500;
+    line-height: 1.48;
+    max-width: 92%;
+  }
+
+  /* Foil & Particle Canvases */
+  #scratch-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: grab;
+    transition: opacity 0.5s ease;
+    z-index: 2;
+  }
+
+  #scratch-canvas:active {
+    cursor: grabbing;
+  }
+
+  #scratch-canvas.cleared {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #particle-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  /* Result Box */
+  #round-result-box {
+    display: none;
+    background: #ffffff;
+    color: #111111;
+    border-left: 6px solid var(--gold-mid);
+    border-radius: 12px;
+    padding: 12px 14px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.92rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Scoreboard */
+  .scoreboard {
+    background: var(--panel-dark);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: 14px;
+    padding: 11px 14px;
+  }
+
+  .scoreboard-title {
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--gold-mid);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+
+  .score-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .score-item {
+    background: #1a1a22;
+    border-radius: 9px;
+    padding: 7px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .score-item.leader {
+    border-color: var(--gold-mid);
+    background: rgba(212, 175, 55, 0.12);
+  }
+
+  .score-pts {
+    color: var(--gold-bright);
+    font-weight: 700;
+  }
+
+  /* Mobile Responsive Adjustments */
+  @media (max-width: 600px) {
+    .panel {
+      padding: 18px 14px;
+    }
+    .players-grid-input {
+      grid-template-columns: 1fr;
+    }
+    .lots-grid,
+    .lots-grid.cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .lot-card {
+      aspect-ratio: 4 / 4.2;
+    }
+    .score-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .scratch-stage {
+      height: 255px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- Header -->
+  <div class="top-bar">
+    <div class="brand-title">
+      <div class="brand-main">MAC ADHOLOKAM</div>
+      <div class="brand-sub">അധോലോകം • കള്ളനും പോലീസും</div>
+    </div>
+    <div class="top-actions">
+      <button class="btn-ghost" id="fs-btn" onclick="toggleFullScreen()">⛶ Full</button>
+      <button class="btn-ghost" id="mute-btn" onclick="toggleMute()">🔊</button>
+      <button class="btn-ghost" onclick="goToSetup()">Menu</button>
+    </div>
+  </div>
+
+  <!-- Setup Screen (Normal Version Only) -->
+  <div id="setup-screen" class="panel">
+    <div class="section-title">1. Select Players (3 to 6)</div>
+    <div class="pill-row">
+      <button class="pill-btn" onclick="setPlayerCount(3, this)">3 Players</button>
+      <button class="pill-btn" onclick="setPlayerCount(4, this)">4 Players</button>
+      <button class="pill-btn" onclick="setPlayerCount(5, this)">5 Players</button>
+      <button class="pill-btn active" onclick="setPlayerCount(6, this)">6 Players</button>
+    </div>
+
+    <div class="section-title">2. Enter Player Names</div>
+    <div class="players-grid-input" id="player-inputs"></div>
+
+    <div class="section-title">3. Total Rounds</div>
+    <div class="pill-row">
+      <button class="pill-btn active" onclick="setRounds(3, this)">3 Rounds</button>
+      <button class="pill-btn" onclick="setRounds(5, this)">5 Rounds</button>
+      <button class="pill-btn" onclick="setRounds(10, this)">10 Rounds</button>
+    </div>
+
+    <button class="btn-gold" onclick="startMatch()">Start Game</button>
+
+    <div class="role-legend" id="role-legend"></div>
+  </div>
+
+  <!-- Game Screen -->
+  <div id="game-screen">
+    <div class="status-banner">
+      <div class="status-round" id="round-label">ROUND 1 OF 3</div>
+      <div class="status-headline" id="status-headline">Pass device to Player 1</div>
+      <div class="status-sub" id="status-sub">Tap any lot to scratch &amp; reveal your secret role</div>
+    </div>
+
+    <div id="round-result-box"></div>
+
+    <div class="lots-grid" id="lots-grid"></div>
+
+    <button id="next-round-btn" class="btn-gold" style="display:none;" onclick="handleNextAction()">Next Round →</button>
+
+    <div class="scoreboard">
+      <div class="scoreboard-title">🏆 Live Leaderboard</div>
+      <div class="score-list" id="score-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Secret Scratch-to-Reveal Modal -->
+<div id="secret-modal">
+  <div class="modal-card" id="modal-card">
+    <div class="modal-header-label" id="modal-player-name">Player 1's Secret Lot</div>
+    <div class="modal-sub-hint" id="modal-scratch-hint">Scratch the gold foil to reveal your role</div>
+
+    <div class="scratch-stage" id="scratch-stage">
+      <div class="scratch-underlay">
+        <div class="modal-icon" id="modal-icon">👑</div>
+        <div class="modal-role-main" id="modal-role-main">രാജാവ്</div>
+        <div class="modal-role-en" id="modal-role-en">KING</div>
+        <div class="modal-pts-pill" id="modal-pts">1000 Points</div>
+        <div class="modal-dialogue" id="modal-dialogue">സിംഹാസനം ഉറപ്പിച്ചു!</div>
+      </div>
+      <canvas id="scratch-canvas"></canvas>
+      <canvas id="particle-canvas"></canvas>
+    </div>
+
+    <button class="btn-gold" id="hide-pass-btn" onclick="closeSecretModal()" disabled>Scratch to Unlock</button>
+  </div>
+</div>
+
+<script>
+  // --- UNIVERSAL FULL SCREEN (Android, Desktop & iPhone Cinema Fallback) ---
+  function toggleFullScreen() {
+    const docEl = document.documentElement;
+    const isNativeFs = document.fullscreenElement || document.webkitFullscreenElement;
+    const fsBtn = document.getElementById('fs-btn');
+
+    if (isNativeFs) {
+      if (document.exitFullscreen) document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      document.body.classList.remove('cinema-mode');
+      fsBtn.textContent = '⛶ Full';
+      return;
+    }
+
+    const reqFs = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+    if (reqFs) {
+      try {
+        const promise = reqFs.call(docEl);
+        if (promise && typeof promise.then === 'function') {
+          promise.then(() => {
+            document.body.classList.add('cinema-mode');
+            fsBtn.textContent = '✕ Exit';
+          }).catch(toggleCinemaFallback);
+        } else {
+          document.body.classList.add('cinema-mode');
+          fsBtn.textContent = '✕ Exit';
+        }
+      } catch (e) {
+        toggleCinemaFallback();
+      }
+    } else {
+      toggleCinemaFallback();
+    }
+  }
+
+  function toggleCinemaFallback() {
+    const active = document.body.classList.toggle('cinema-mode');
+    document.getElementById('fs-btn').textContent = active ? '✕ Exit' : '⛶ Full';
+  }
+
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement) {
+      document.body.classList.remove('cinema-mode');
+      document.getElementById('fs-btn').textContent = '⛶ Full';
+    }
+  });
+
+  // --- SOUND ENGINE (Tones + Natural Foil Scratch Audio) ---
+  let audioCtx = null;
+  let muted = false;
+  let noiseBuffer = null;
+  let scratchSource = null;
+  let scratchGain = null;
+  let scratchFilter = null;
+  let scratchStopTimer = null;
+
+  function initAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    if (!noiseBuffer) {
+      const bufferSize = audioCtx.sampleRate * 1.5;
+      noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      // Pink-ish textured noise for realistic foil/paper friction
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.997 * b0 + white * 0.029;
+        b1 = 0.985 * b1 + white * 0.032;
+        b2 = 0.950 * b2 + white * 0.048;
+        output[i] = (b0 + b1 + b2 + white * 0.18) * 1.4;
+      }
+    }
+  }
+
+  function startScratchSound() {
+    if (muted) return;
+    initAudio();
+    if (scratchSource) return;
+
+    scratchSource = audioCtx.createBufferSource();
+    scratchSource.buffer = noiseBuffer;
+    scratchSource.loop = true;
+
+    // Bandpass filter creates the crisp metallic/cardboard scratch texture
+    scratchFilter = audioCtx.createBiquadFilter();
+    scratchFilter.type = 'bandpass';
+    scratchFilter.frequency.value = 2100;
+    scratchFilter.Q.value = 1.4;
+
+    scratchGain = audioCtx.createGain();
+    scratchGain.gain.value = 0.001;
+
+    scratchSource.connect(scratchFilter);
+    scratchFilter.connect(scratchGain);
+    scratchGain.connect(audioCtx.destination);
+    scratchSource.start();
+  }
+
+  function modulateScratchSound(speed) {
+    if (muted || !audioCtx) return;
+    if (!scratchSource) startScratchSound();
+    if (!scratchGain || !scratchFilter) return;
+
+    const now = audioCtx.currentTime;
+    const clampedSpeed = Math.min(45, Math.max(2, speed));
+    const targetGain = Math.min(0.22, 0.035 + (clampedSpeed / 45) * 0.17);
+    const targetFreq = 1650 + (clampedSpeed / 45) * 1550 + (Math.random() * 220 - 110);
+
+    scratchGain.gain.cancelScheduledValues(now);
+    scratchGain.gain.setTargetAtTime(targetGain, now, 0.015);
+    scratchFilter.frequency.setTargetAtTime(targetFreq, now, 0.02);
+
+    clearTimeout(scratchStopTimer);
+    scratchStopTimer = setTimeout(() => {
+      if (scratchGain && audioCtx) {
+        scratchGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.03);
+      }
+    }, 65);
+  }
+
+  function stopScratchSound() {
+    clearTimeout(scratchStopTimer);
+    if (scratchGain && audioCtx) {
+      scratchGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.02);
+    }
+    if (scratchSource) {
+      try { scratchSource.stop(audioCtx.currentTime + 0.06); } catch (e) {}
+      scratchSource = null;
+      scratchGain = null;
+      scratchFilter = null;
+    }
+  }
+
+  function toggleMute() {
+    muted = !muted;
+    document.getElementById('mute-btn').textContent = muted ? '🔇' : '🔊';
+    if (muted) stopScratchSound();
+  }
+
+  function playTone(type) {
+    if (muted) return;
+    initAudio();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (type === 'pick') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(440, now);
+      osc.frequency.exponentialRampToValueAtTime(660, now + 0.1);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+      osc.start(now); osc.stop(now + 0.12);
+    } else if (type === 'reveal') {
+      [587.33, 880, 1174.66].forEach((f, i) => {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.connect(g); g.connect(audioCtx.destination);
+        o.type = 'sine';
+        o.frequency.setValueAtTime(f, now + i * 0.07);
+        g.gain.setValueAtTime(0.13, now + i * 0.07);
+        g.gain.exponentialRampToValueAtTime(0.005, now + i * 0.07 + 0.32);
+        o.start(now + i * 0.07); o.stop(now + i * 0.07 + 0.32);
+      });
+    } else if (type === 'catch') {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.connect(g); g.connect(audioCtx.destination);
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(f, now + i * 0.1);
+        g.gain.setValueAtTime(0.18, now + i * 0.1);
+        g.gain.exponentialRampToValueAtTime(0.01, now + i * 0.1 + 0.28);
+        o.start(now + i * 0.1); o.stop(now + i * 0.1 + 0.28);
+      });
+    } else if (type === 'escape') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(420, now);
+      osc.frequency.linearRampToValueAtTime(140, now + 0.45);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.48);
+      osc.start(now); osc.stop(now + 0.48);
+    }
+  }
+
+  // --- NORMAL VERSION ROLE DEFINITIONS ---
+  const BASE_ROLES = {
+    king: {
+      id: 'king', ml: 'രാജാവ്', en: 'KING', icon: '👑', pts: 1000,
+      color: '#ffd700',
+      quote: 'സിംഹാസനം ഉറപ്പിച്ചു! അധോലോകത്തിന്റെ അധിപൻ 👑'
+    },
+    queen: {
+      id: 'queen', ml: 'റാണി', en: 'QUEEN', icon: '👸', pts: 800,
+      color: '#c084fc',
+      quote: 'രണ്ടാം സ്ഥാനം ഗംഭീരം! രാജകീയ പ്രൗഢി ✨'
+    },
+    minister: {
+      id: 'minister', ml: 'മന്ത്രി', en: 'MINISTER', icon: '📜', pts: 600,
+      color: '#34d399',
+      quote: 'ബുദ്ധിപരമായ നീക്കങ്ങൾ! 600 പോയിന്റ് പോക്കറ്റിൽ 🤓'
+    },
+    commander: {
+      id: 'commander', ml: 'സേനാപതി', en: 'COMMANDER', icon: '🛡️', pts: 400,
+      color: '#fb923c',
+      quote: 'അധോലോകത്തിന്റെ കാവൽക്കാരൻ! സേഫ് സോൺ 🛡️'
+    },
+    police: {
+      id: 'police', ml: 'പോലീസ്', en: 'POLICE', icon: '🚓', pts: 300,
+      color: '#38bdf8',
+      quote: 'നിങ്ങളാണ് പോലീസ്! കള്ളനെ പൊക്കിയാൽ 300 പോയിന്റ് 🚓'
+    },
+    thief: {
+      id: 'thief', ml: 'കള്ളൻ', en: 'THIEF', icon: '🥷', pts: 0,
+      color: '#f43f5e',
+      quote: 'ശ്ശ്... ഭാവം മാറരുത്! പോലീസിനെ പറ്റിച്ചാൽ 300 പോയിന്റ് നിങ്ങൾക്ക് 😏'
+    }
+  };
+
+  // --- GAME STATE ---
+  let playerCount = 6;
+  let savedNames = ['Player 1', 'Player 2', 'Player 3', 'Player 4', 'Player 5', 'Player 6'];
+  let totalRounds = 3;
+  let currentRound = 1;
+  let matchFinished = false;
+  let players = [];
+  let lotAssignments = [];
+  let pickTurnIdx = 0;
+  let phase = 'pick';
+  let policePlayerIdx = -1;
+  let thiefLotIdx = -1;
+
+  // --- SCRATCH CARD STATE ---
+  let isScratching = false;
+  let isCardRevealed = false;
+  let lastPt = null;
+  let scratchMoveCount = 0;
+  let foilParticles = [];
+  let particleRaf = null;
+
+  function getActiveRoleKeys(count) {
+    if (count === 3) return ['king', 'police', 'thief'];
+    if (count === 4) return ['king', 'minister', 'police', 'thief'];
+    if (count === 5) return ['king', 'queen', 'minister', 'police', 'thief'];
+    return ['king', 'queen', 'minister', 'commander', 'police', 'thief'];
+  }
+
+  function setPlayerCount(count, btn) {
+    for (let i = 0; i < playerCount; i++) {
+      const el = document.getElementById(`pname-${i}`);
+      if (el) savedNames[i] = el.value;
+    }
+    playerCount = count;
+    btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderPlayerInputs();
+    renderRoleLegend();
+  }
+
+  function renderPlayerInputs() {
+    const inputsEl = document.getElementById('player-inputs');
+    inputsEl.innerHTML = '';
+    for (let i = 0; i < playerCount; i++) {
+      inputsEl.innerHTML += `
+        <div class="input-wrap">
+          <span>P${i + 1}</span>
+          <input type="text" id="pname-${i}" placeholder="Player ${i + 1} Name" value="${savedNames[i] || `Player ${i + 1}`}">
+        </div>
+      `;
+    }
+  }
+
+  function renderRoleLegend() {
+    const legendEl = document.getElementById('role-legend');
+    const keys = getActiveRoleKeys(playerCount);
+    legendEl.innerHTML = keys.map(k => {
+      const r = BASE_ROLES[k];
+      const ptsTxt = r.id === 'thief' ? '0 / Steals 300' : r.pts;
+      return `<span class="legend-chip">${r.icon} ${r.ml} (${ptsTxt})</span>`;
+    }).join('');
+  }
+
+  function setRounds(n, btn) {
+    totalRounds = n;
+    btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function goToSetup() {
+    stopScratchSound();
+    cancelAnimationFrame(particleRaf);
+    document.getElementById('secret-modal').style.display = 'none';
+    document.getElementById('game-screen').style.display = 'none';
+    document.getElementById('setup-screen').style.display = 'flex';
+  }
+
+  function shuffle(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function startMatch() {
+    initAudio();
+    players = [];
+    for (let i = 0; i < playerCount; i++) {
+      const val = document.getElementById(`pname-${i}`).value.trim();
+      savedNames[i] = val || `Player ${i + 1}`;
+      players.push({ id: i, name: savedNames[i], score: 0 });
+    }
+    currentRound = 1;
+    matchFinished = false;
+    document.getElementById('setup-screen').style.display = 'none';
+    document.getElementById('game-screen').style.display = 'flex';
+    startRound();
+  }
+
+  function buildRoundRoles() {
+    const activeKeys = getActiveRoleKeys(playerCount);
+    const roundRoles = activeKeys.map(key => {
+      const base = BASE_ROLES[key];
+      return { ...base, displayTitle: base.ml };
+    });
+    return shuffle(roundRoles);
+  }
+
+  function startRound() {
+    phase = 'pick';
+    pickTurnIdx = 0;
+    policePlayerIdx = -1;
+    thiefLotIdx = -1;
+
+    const shuffledRoles = buildRoundRoles();
+    lotAssignments = shuffledRoles.map((role, idx) => ({
+      lotIdx: idx,
+      role: role,
+      ownerIdx: null,
+      roundAwarded: 0
+    }));
+
+    const grid = document.getElementById('lots-grid');
+    grid.classList.toggle('cols-2', playerCount === 4);
+
+    document.getElementById('round-result-box').style.display = 'none';
+    document.getElementById('next-round-btn').style.display = 'none';
+
+    document.getElementById('round-label').textContent = `ROUND ${currentRound} OF ${totalRounds}`;
+    updateBannerForPick();
+    renderLots();
+    renderScoreboard();
+  }
+
+  function updateBannerForPick() {
+    const p = players[pickTurnIdx];
+    document.getElementById('status-headline').textContent = `Pass device to ${p.name}`;
+    document.getElementById('status-sub').textContent = `Tap any lot to scratch & reveal your secret role`;
+  }
+
+  const FILIGREE_SVG = `
+    <svg class="emblem-filigree" viewBox="0 0 120 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M5 7 C25 2, 42 12, 54 7 L60 2 L66 7 C78 12, 95 2, 115 7" stroke="url(#g1)" stroke-width="1.8" stroke-linecap="round"/>
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="120" y2="0">
+          <stop offset="0%" stop-color="#8a5a10"/>
+          <stop offset="50%" stop-color="#ffe27a"/>
+          <stop offset="100%" stop-color="#8a5a10"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  `;
+
+  function renderLots() {
+    const grid = document.getElementById('lots-grid');
+    grid.innerHTML = '';
+
+    lotAssignments.forEach((lot, idx) => {
+      const card = document.createElement('div');
+      card.className = 'lot-card';
+
+      if (phase === 'pick') {
+        if (lot.ownerIdx !== null) {
+          card.classList.add('claimed');
+          card.innerHTML = `
+            <div class="emblem-mac" style="opacity:0.45;">MAC</div>
+            ${FILIGREE_SVG}
+            <div class="emblem-adholokam" style="opacity:0.45;">അധോലോകം</div>
+            <div class="owner-tag">🔒 ${players[lot.ownerIdx].name}</div>
+          `;
+        } else {
+          card.onclick = () => pickLot(idx);
+          card.innerHTML = `
+            <div class="emblem-mac">MAC</div>
+            ${FILIGREE_SVG}
+            <div class="emblem-adholokam">അധോലോകം</div>
+            <div class="lot-tap-hint">Tap to Scratch</div>
+          `;
+        }
+      } else if (phase === 'hunt') {
+        const owner = players[lot.ownerIdx];
+        if (lot.role.id === 'police') {
+          card.classList.add('revealed');
+          card.style.borderColor = lot.role.color;
+          card.style.boxShadow = `0 0 20px ${lot.role.color}55`;
+          card.innerHTML = `
+            <div class="rev-emoji">${lot.role.icon}</div>
+            <div class="rev-role-title" style="color:${lot.role.color}">${lot.role.displayTitle}</div>
+            <div class="rev-role-sub">${lot.role.en}</div>
+            <div class="owner-tag">${owner.name}</div>
+          `;
+        } else {
+          card.classList.add('claimed', 'suspect-clickable');
+          card.onclick = () => policeGuess(idx);
+          card.innerHTML = `
+            <div class="emblem-mac" style="font-size:1.3rem;">MAC</div>
+            ${FILIGREE_SVG}
+            <div class="emblem-adholokam">അധോലോകം</div>
+            <div class="owner-tag">🎯 ${owner.name}</div>
+          `;
+        }
+      } else if (phase === 'reveal') {
+        const owner = players[lot.ownerIdx];
+        card.classList.add('revealed');
+        card.style.borderColor = lot.role.color;
+        card.style.boxShadow = `0 0 18px ${lot.role.color}40`;
+        card.innerHTML = `
+          <div class="rev-emoji">${lot.role.icon}</div>
+          <div class="rev-role-title" style="color:${lot.role.color}">${lot.role.displayTitle}</div>
+          <div class="rev-role-sub">${lot.role.en}</div>
+          <div class="rev-pts">+${lot.roundAwarded} pts</div>
+          <div class="owner-tag">${owner.name}</div>
+        `;
+      }
+
+      grid.appendChild(card);
+    });
+  }
+
+  function pickLot(lotIdx) {
+    if (phase !== 'pick') return;
+    const lot = lotAssignments[lotIdx];
+    if (lot.ownerIdx !== null) return;
+
+    playTone('pick');
+    lot.ownerIdx = pickTurnIdx;
+
+    if (lot.role.id === 'police') policePlayerIdx = pickTurnIdx;
+    if (lot.role.id === 'thief') thiefLotIdx = lotIdx;
+
+    const p = players[pickTurnIdx];
+    const modalCard = document.getElementById('modal-card');
+    modalCard.style.borderColor = 'rgba(212, 175, 55, 0.6)';
+    modalCard.style.boxShadow = '0 24px 64px rgba(0, 0, 0, 0.92)';
+
+    document.getElementById('modal-player-name').textContent = `${p.name}'s Secret Lot`;
+    document.getElementById('modal-scratch-hint').textContent = 'Scratch the gold foil to reveal your role';
+    document.getElementById('modal-icon').textContent = lot.role.icon;
+
+    const roleMain = document.getElementById('modal-role-main');
+    roleMain.textContent = lot.role.displayTitle;
+    roleMain.style.color = lot.role.color;
+
+    document.getElementById('modal-role-en').textContent = lot.role.en;
+    document.getElementById('modal-dialogue').textContent = lot.role.quote;
+    document.getElementById('modal-pts').textContent =
+      lot.role.id === 'thief' ? '0 pts • Steal 300 if Police misses' : `${lot.role.pts} Points`;
+
+    const btn = document.getElementById('hide-pass-btn');
+    btn.disabled = true;
+    btn.textContent = 'Scratch Card to Reveal';
+
+    document.getElementById('secret-modal').style.display = 'flex';
+    initScratchCard(lot.role.color);
+  }
+
+  // --- MINIMAL LUXURY SCRATCH CARD ENGINE ---
+  let currentRoleColor = '#d4af37';
+
+  function initScratchCard(roleColor) {
+    currentRoleColor = roleColor;
+    isScratching = false;
+    isCardRevealed = false;
+    lastPt = null;
+    scratchMoveCount = 0;
+    foilParticles = [];
+
+    const stage = document.getElementById('scratch-stage');
+    const canvas = document.getElementById('scratch-canvas');
+    const pCanvas = document.getElementById('particle-canvas');
+    const rect = stage.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    pCanvas.width = canvas.width;
+    pCanvas.height = canvas.height;
+
+    canvas.classList.remove('cleared');
+
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+
+    const w = rect.width;
+    const h = rect.height;
+
+    // 1. Minimal brushed metallic gold foil base
+    const grad = ctx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, '#c89b3c');
+    grad.addColorStop(0.28, '#f5d980');
+    grad.addColorStop(0.5, '#d4af37');
+    grad.addColorStop(0.75, '#f0ce6d');
+    grad.addColorStop(1, '#9e721b');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // 2. Subtle horizontal brushed-metal micro-grain
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+    for (let y = 0; y < h; y += 3) {
+      ctx.fillRect(0, y, w, 1);
+    }
+
+    // 3. Soft diagonal light sheen
+    const sheen = ctx.createLinearGradient(0, 0, w * 0.85, h * 0.85);
+    sheen.addColorStop(0, 'rgba(255, 255, 255, 0.22)');
+    sheen.addColorStop(0.45, 'rgba(255, 255, 255, 0.0)');
+    sheen.addColorStop(1, 'rgba(0, 0, 0, 0.14)');
+    ctx.fillStyle = sheen;
+    ctx.fillRect(0, 0, w, h);
+
+    // 4. Clean minimal inner hairline frame
+    ctx.strokeStyle = 'rgba(40, 26, 4, 0.25)';
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(12, 12, w - 24, h - 24);
+
+    // 5. Minimal foil emblem text
+    ctx.fillStyle = 'rgba(24, 16, 4, 0.78)';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '700 13px Poppins, sans-serif';
+    ctx.fillText('SCRATCH TO REVEAL', w / 2, h / 2 - 12);
+
+    ctx.fillStyle = 'rgba(24, 16, 4, 0.58)';
+    ctx.font = '700 13px "Noto Sans Malayalam", sans-serif';
+    ctx.fillText('ഉരച്ച് നോക്കൂ', w / 2, h / 2 + 12);
+
+    const pCtx = pCanvas.getContext('2d');
+    pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+
+    bindScratchEvents(canvas);
+  }
+
+  function bindScratchEvents(canvas) {
+    canvas.onpointerdown = (e) => {
+      if (isCardRevealed) return;
+      initAudio();
+      canvas.setPointerCapture(e.pointerId);
+      isScratching = true;
+      const pt = getCanvasPoint(e, canvas);
+      lastPt = pt;
+      scratchAt(pt, pt, 10);
+      startScratchSound();
+    };
+
+    canvas.onpointermove = (e) => {
+      if (!isScratching || isCardRevealed) return;
+      const pt = getCanvasPoint(e, canvas);
+      const dx = pt.x - (lastPt ? lastPt.x : pt.x);
+      const dy = pt.y - (lastPt ? lastPt.y : pt.y);
+      const dist = Math.hypot(dx, dy);
+
+      if (dist > 1.2) {
+        scratchAt(lastPt || pt, pt, dist);
+        modulateScratchSound(dist);
+        lastPt = pt;
+      }
+    };
+
+    const endScratch = () => {
+      if (!isScratching) return;
+      isScratching = false;
+      lastPt = null;
+      stopScratchSound();
+      if (!isCardRevealed) checkRevealProgress();
+    };
+
+    canvas.onpointerup = endScratch;
+    canvas.onpointercancel = endScratch;
+    canvas.onpointerleave = endScratch;
+  }
+
+  function getCanvasPoint(e, canvas) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top
+    };
+  }
+
+  function scratchAt(fromPt, toPt, dist) {
+    const canvas = document.getElementById('scratch-canvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    ctx.save();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    // Main smooth erase stroke
+    ctx.lineWidth = 40;
+    ctx.beginPath();
+    ctx.moveTo(fromPt.x, fromPt.y);
+    ctx.lineTo(toPt.x, toPt.y);
+    ctx.stroke();
+
+    // Soft feathered edge for natural coin/finger feel
+    const radGrad = ctx.createRadialGradient(toPt.x, toPt.y, 12, toPt.x, toPt.y, 26);
+    radGrad.addColorStop(0, 'rgba(0,0,0,1)');
+    radGrad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = radGrad;
+    ctx.beginPath();
+    ctx.arc(toPt.x, toPt.y, 26, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Spawn subtle gold foil dust flakes
+    spawnFoilParticles(toPt.x, toPt.y, Math.min(4, Math.max(1, Math.floor(dist / 6))));
+
+    scratchMoveCount++;
+    if (scratchMoveCount % 8 === 0) {
+      checkRevealProgress();
+    }
+  }
+
+  function spawnFoilParticles(x, y, count) {
+    const colors = ['#ffe27a', '#f5d061', '#d4af37', '#fff5cc'];
+    for (let i = 0; i < count; i++) {
+      foilParticles.push({
+        x: x + (Math.random() - 0.5) * 18,
+        y: y + (Math.random() - 0.5) * 18,
+        vx: (Math.random() - 0.5) * 1.8,
+        vy: Math.random() * 1.6 + 0.6,
+        size: Math.random() * 3.2 + 1.4,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.2,
+        alpha: 0.95,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      });
+    }
+    if (!particleRaf) {
+      particleRaf = requestAnimationFrame(animateParticles);
+    }
+  }
+
+  function animateParticles() {
+    const pCanvas = document.getElementById('particle-canvas');
+    const pCtx = pCanvas.getContext('2d');
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pCtx.clearRect(0, 0, pCanvas.width / dpr, pCanvas.height / dpr);
+
+    for (let i = foilParticles.length - 1; i >= 0; i--) {
+      const p = foilParticles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.08;
+      p.rot += p.vrot;
+      p.alpha -= 0.032;
+
+      if (p.alpha <= 0) {
+        foilParticles.splice(i, 1);
+        continue;
+      }
+
+      pCtx.save();
+      pCtx.globalAlpha = p.alpha;
+      pCtx.translate(p.x, p.y);
+      pCtx.rotate(p.rot);
+      pCtx.fillStyle = p.color;
+      pCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+      pCtx.restore();
+    }
+
+    if (foilParticles.length > 0) {
+      particleRaf = requestAnimationFrame(animateParticles);
+    } else {
+      particleRaf = null;
+    }
+  }
+
+  function checkRevealProgress() {
+    if (isCardRevealed) return;
+    const canvas = document.getElementById('scratch-canvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+
+    let transparentCount = 0;
+    let totalSampled = 0;
+    // Sample every 16th pixel for fast mobile performance
+    for (let i = 3; i < data.length; i += 64) {
+      totalSampled++;
+      if (data[i] < 128) transparentCount++;
+    }
+
+    const ratio = transparentCount / totalSampled;
+    if (ratio >= 0.45) {
+      completeCardReveal();
+    }
+  }
+
+  function completeCardReveal() {
+    isCardRevealed = true;
+    isScratching = false;
+    stopScratchSound();
+    playTone('reveal');
+
+    const canvas = document.getElementById('scratch-canvas');
+    canvas.classList.add('cleared');
+
+    const modalCard = document.getElementById('modal-card');
+    modalCard.style.borderColor = currentRoleColor;
+    modalCard.style.boxShadow = `0 0 42px ${currentRoleColor}44`;
+
+    document.getElementById('modal-scratch-hint').textContent = 'Memorize your role, then hide before passing';
+    const btn = document.getElementById('hide-pass-btn');
+    btn.disabled = false;
+    btn.textContent = 'Hide & Pass Device';
+  }
+
+  function closeSecretModal() {
+    if (!isCardRevealed) return;
+    stopScratchSound();
+    document.getElementById('secret-modal').style.display = 'none';
+    pickTurnIdx++;
+
+    if (pickTurnIdx < playerCount) {
+      updateBannerForPick();
+      renderLots();
+    } else {
+      phase = 'hunt';
+      const policeName = players[policePlayerIdx].name;
+      document.getElementById('status-headline').textContent = `🚓 പോലീസ്: ${policeName}!`;
+      document.getElementById('status-sub').textContent = `${policeName}, കള്ളൻ ആരാണെന്ന് സംശയിക്കുന്ന കാർഡിൽ ടാപ്പ് ചെയ്യൂ!`;
+      renderLots();
+    }
+  }
+
+  function policeGuess(guessedLotIdx) {
+    if (phase !== 'hunt') return;
+    phase = 'reveal';
+
+    const caught = (guessedLotIdx === thiefLotIdx);
+    const policeName = players[policePlayerIdx].name;
+    const thiefLot = lotAssignments[thiefLotIdx];
+    const thiefName = players[thiefLot.ownerIdx].name;
+    const resultBox = document.getElementById('round-result-box');
+
+    lotAssignments.forEach(lot => {
+      let pts = lot.role.pts;
+      if (lot.role.id === 'police') {
+        pts = caught ? 300 : 0;
+      } else if (lot.role.id === 'thief') {
+        pts = caught ? 0 : 300;
+      }
+      lot.roundAwarded = pts;
+      players[lot.ownerIdx].score += pts;
+    });
+
+    if (caught) {
+      playTone('catch');
+      resultBox.style.borderLeftColor = '#10b981';
+      resultBox.textContent = `🚓 കള്ളനെ പൊക്കി! ${policeName} caught ${thiefName} (${thiefLot.role.displayTitle})! Police gets +300 pts 👏`;
+    } else {
+      playTone('escape');
+      resultBox.style.borderLeftColor = '#f43f5e';
+      resultBox.textContent = `🥷 അയ്യോ! ${thiefName} (${thiefLot.role.displayTitle}) രക്ഷപ്പെട്ടു! Steals +300 pts from ${policeName} 😂`;
+    }
+    resultBox.style.display = 'block';
+
+    document.getElementById('status-headline').textContent = caught ? 'Case Solved! 🚓' : 'Heist Successful! 🥷';
+    document.getElementById('status-sub').textContent = 'All roles revealed below';
+
+    renderLots();
+    renderScoreboard();
+
+    const nextBtn = document.getElementById('next-round-btn');
+    nextBtn.style.display = 'block';
+    if (currentRound < totalRounds) {
+      nextBtn.textContent = `Start Round ${currentRound + 1} →`;
+    } else {
+      nextBtn.textContent = `🏆 Show Final Winner`;
+    }
+  }
+
+  function handleNextAction() {
+    if (matchFinished) {
+      startMatch();
+      return;
+    }
+    if (currentRound < totalRounds) {
+      currentRound++;
+      startRound();
+    } else {
+      showFinalWinner();
+    }
+  }
+
+  function showFinalWinner() {
+    matchFinished = true;
+    playTone('catch');
+    const sorted = [...players].sort((a, b) => b.score - a.score);
+    const top = sorted[0];
+    const resultBox = document.getElementById('round-result-box');
+    resultBox.style.borderLeftColor = '#d4af37';
+    resultBox.innerHTML = `👑 <strong>CHAMPION: ${top.name}</strong> (${top.score} pts)!<br>അധോലോകത്തിന്റെ പുതിയ ബോസ്സ് എത്തിയിരിക്കുന്നു 🔥`;
+    resultBox.style.display = 'block';
+
+    document.getElementById('next-round-btn').textContent = 'Play New Match';
+  }
+
+  function renderScoreboard() {
+    const list = document.getElementById('score-list');
+    const sorted = [...players].sort((a, b) => b.score - a.score);
+    const maxScore = sorted[0]?.score || 0;
+
+    list.innerHTML = sorted.map((p, idx) => `
+      <div class="score-item ${idx === 0 && maxScore > 0 ? 'leader' : ''}">
+        <span>${idx === 0 && maxScore > 0 ? '👑 ' : ''}${p.name}</span>
+        <span class="score-pts">${p.score}</span>
+      </div>
+    `).join('');
+  }
+
+  // Initialize Setup Screen
+  renderPlayerInputs();
+  renderRoleLegend();
+</script>
+</body>
+</html>
